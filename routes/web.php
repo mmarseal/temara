@@ -1,50 +1,32 @@
 <?php
 
+use App\Http\Controllers\Auth\AuthenticatedSessionController;
+use App\Http\Controllers\Auth\RegisteredUserController;
 use Illuminate\Support\Facades\Route;
 
-/*
-|--------------------------------------------------------------------------
-| ROUTE SEMENTARA UNTUK FRONTEND (hanya untuk test tampilan)
-|--------------------------------------------------------------------------
-| Backend developer akan mengganti semua ini dengan controller,
-| autentikasi asli, dan middleware 'auth'.
-| JANGAN di-commit ke branch backend jika sudah ada route asli.
-*/
+Route::view('/', 'welcome')->name('home');
 
-Route::view('/', 'welcome');
-Route::view('/masuk', 'auth')->name('login');
-Route::view('/daftar', 'auth')->name('register');
+Route::middleware('guest')->group(function () {
+    Route::get('/masuk', [AuthenticatedSessionController::class, 'create'])->name('login');
+    Route::post('/masuk', [AuthenticatedSessionController::class, 'store'])->name('login.store');
+    Route::get('/daftar', [AuthenticatedSessionController::class, 'create'])->name('register');
+    Route::post('/daftar', [RegisteredUserController::class, 'store'])->name('register.store');
+});
 
-Route::view('/dashboard', 'dashboard')->name('dashboard');
-Route::view('/pengingat-obat', 'medications')->name('medications');
-Route::view('/jadwal-kontrol', 'controls')->name('controls');
-Route::view('/pendamping', 'caregivers')->name('caregivers');
-Route::view('/profil-lansia', 'elder')->name('elder');
+Route::middleware('auth')->group(function () {
+    Route::post('/keluar', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
 
-// Halaman tambahan
-Route::view('/pengingat-obat/{id}/ubah', 'medications-edit')->name('medications.edit');
-Route::view('/jadwal-kontrol/{id}/ubah', 'controls-edit')->name('controls.edit');
-Route::view('/pendamping/{id}', 'caregiver-detail')->name('caregivers.show');
-Route::view('/profil-akun', 'account')->name('account');
-Route::view('/anggota-keluarga', 'family')->name('family');
-Route::view('/tentang', 'about')->name('about');
-Route::view('/bantuan', 'help')->name('help');
+    Route::view('/dashboard', 'dashboard')->name('dashboard');
+    Route::view('/pengingat-obat', 'medications')->name('medications');
+    Route::view('/jadwal-kontrol', 'controls')->name('controls');
+    Route::view('/pendamping', 'caregivers')->name('caregivers');
+    Route::view('/profil-lansia', 'elder')->name('elder');
 
-/*
-|--------------------------------------------------------------------------
-| MODE TEST FRONTEND (HAPUS jika backend sudah jadi)
-|--------------------------------------------------------------------------
-*/
-
-// // Login dan daftar: langsung masuk ke dashboard tanpa cek akun.
-// Route::post('/masuk', fn () => redirect()->route('dashboard'))->name('login.store');
-// Route::post('/daftar', fn () => redirect()->route('dashboard'))->name('register.store');
-
-// // Keluar dari akun: kembali ke landing page.
-// Route::post('/keluar', fn () => redirect('/'))->name('logout');
-
-// // Semua form lain (simpan, ubah, hapus, tandai): kembali ke halaman yang sama
-// // dengan pesan sukses, sekaligus untuk mencoba tampilan komponen alert.
-// Route::match(['post', 'put', 'patch', 'delete'], '{any}', function () {
-//     return back()->with('status', 'Mode test frontend: aksi ini belum tersambung ke backend.');
-// })->where('any', '.*');
+    Route::view('/pengingat-obat/{id}/ubah', 'medications-edit')->name('medications.edit');
+    Route::view('/jadwal-kontrol/{id}/ubah', 'controls-edit')->name('controls.edit');
+    Route::view('/pendamping/{id}', 'caregiver-detail')->name('caregivers.show');
+    Route::view('/profil-akun', 'account')->name('account');
+    Route::view('/anggota-keluarga', 'family')->name('family');
+    Route::view('/tentang', 'about')->name('about');
+    Route::view('/bantuan', 'help')->name('help');
+});
