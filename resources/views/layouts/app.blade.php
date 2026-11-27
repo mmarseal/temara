@@ -13,7 +13,7 @@
 @php
     $menu = [
         ['dashboard',   'Dashboard',              ['dashboard']],
-        ['medications', 'Pengingat Obat',         ['medications', 'medications.*']],
+        ['medications.index', 'Pengingat Obat',   ['medications.*']],
         ['controls',    'Jadwal Kontrol',         ['controls', 'controls.*']],
         ['caregivers',  'Pendamping dan Booking', ['caregivers', 'caregivers.*']],
         ['elder',       'Profil Lansia',          ['elder', 'family', 'about', 'help']],

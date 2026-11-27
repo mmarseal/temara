@@ -62,7 +62,7 @@
             @empty
                 <li class="py-6 text-sm text-muted">
                     {{ $elder ? 'Belum ada jadwal obat.' : 'Jadwal obat akan tampil setelah profil lansia dibuat.' }}
-                    @if ($elder) <a href="{{ route('medications') }}" class="font-semibold text-brand hover:underline">Lihat pengingat obat</a> @endif
+                    @if ($elder) <a href="{{ route('medications.index') }}" class="font-semibold text-brand hover:underline">Lihat pengingat obat</a> @endif
                 </li>
             @endforelse
         </ul>
@@ -87,7 +87,7 @@
         <div class="mt-4 flex flex-col gap-3">
             <a href="{{ route('caregivers') }}" class="btn-primary py-3">Booking Pendamping</a>
             <a href="{{ route('controls') }}" class="btn-outline py-3">Jadwal Kontrol</a>
-            <a href="{{ route('medications') }}" class="btn-outline py-3">Pengingat Obat</a>
+            <a href="{{ route('medications.index') }}" class="btn-outline py-3">Pengingat Obat</a>
         </div>
     </div>
 </div>
