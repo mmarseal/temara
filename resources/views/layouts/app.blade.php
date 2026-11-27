@@ -19,7 +19,7 @@
         ['elder',       'Profil Lansia',          ['elder', 'family', 'about', 'help']],
         ['account',     'Profil Akun',            ['account']],
     ];
-    $initial = strtoupper(substr(auth()->user()?->name ?? 'Budi', 0, 1));
+    $initial = strtoupper(substr(auth()->user()->name, 0, 1));
 @endphp
 
 <div class="min-h-screen lg:flex">
