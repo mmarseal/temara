@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\RegisteredUserController;
+use App\Http\Controllers\ElderController;
 use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'welcome')->name('home');
@@ -20,7 +21,9 @@ Route::middleware('auth')->group(function () {
     Route::view('/pengingat-obat', 'medications')->name('medications');
     Route::view('/jadwal-kontrol', 'controls')->name('controls');
     Route::view('/pendamping', 'caregivers')->name('caregivers');
-    Route::view('/profil-lansia', 'elder')->name('elder');
+    Route::get('/profil-lansia', [ElderController::class, 'show'])->name('elder');
+    Route::post('/profil-lansia', [ElderController::class, 'store'])->name('elder.store');
+    Route::put('/profil-lansia', [ElderController::class, 'update'])->name('elder.update');
 
     Route::view('/pengingat-obat/{id}/ubah', 'medications-edit')->name('medications.edit');
     Route::view('/jadwal-kontrol/{id}/ubah', 'controls-edit')->name('controls.edit');
