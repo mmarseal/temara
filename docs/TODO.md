@@ -81,9 +81,9 @@
 - [x] MED-001: CRUD jadwal obat terhubung ke database dan dibatasi melalui elder milik user terautentikasi.
 - [x] MED-001: aksi tandai diminum menyimpan `last_taken_date` sesuai tanggal aplikasi; status harian ditampilkan pada halaman obat dan dashboard.
 - [x] CTL-001: CRUD jadwal kontrol dengan ownership melalui user → elder → controls; aksi selesai ditentukan server-side dan idempotent.
-- [ ] BKG-001: daftar dan detail caregiver.
-- [ ] BKG-001: buat permintaan booking, batalkan, tandai selesai, dan riwayat.
-- [ ] Validasi kepemilikan `bookings.user_id` terhadap `bookings.elder_id`.
+- [x] BKG-001: daftar dan detail caregiver.
+- [x] BKG-001: buat permintaan booking, batalkan, tandai selesai, dan riwayat.
+- [x] Validasi kepemilikan `bookings.user_id` terhadap `bookings.elder_id`.
 - [ ] Validasi status booking dan nilai periode obat pada application layer.
 - [ ] Uji isolasi data setidaknya menggunakan dua akun berbeda.
 
@@ -140,9 +140,9 @@
 
 ## Current Checkpoint
 
-**Task berikutnya:** `BOOKING-001 — Caregiver Booking Module`
+**Task berikutnya:** `FINAL MVP QA`
 **Owner:** Marseal (Project Lead + Backend)
-**Status:** READY TO START.
+**Status:** BOOKING-001 selesai; FINAL MVP QA READY TO START.
 **Effort:** Medium.
 
 ## Waiting Gates
@@ -160,6 +160,7 @@
 | 2026-11-23 | PRD Revisi 1.1 dijadikan basis dokumentasi repo; invitation collaborator dilaporkan diterima. | Selesai sesuai laporan |
 | 2026-11-23 | Dokumen `PRD.md`, `TODO.md`, `IMPLEMENTATION_PLAN.md`, dan `ARCHITECTURE.md` disiapkan. | Siap ditambahkan ke repository |
 | 2026-11-27 | DB-002: lima model TEMARA dan relasi ditambahkan; deklarasi diaudit terhadap migration. Pemeriksaan sintaks PHP dan `git diff --check` lulus. Percobaan awal menjalankan PHPUnit sempat gagal membuka `vendor/autoload.php`; kendala tersebut kemudian teratasi dan pengujian berhasil pada validasi berikutnya. | Kendala awal teratasi; validasi akhir lulus |
+| 2026-11-28 | BOOKING-001: direktori/detail caregiver, pengajuan booking, lifecycle cancel/complete, riwayat, dashboard ownership, dan feature tests selesai. Verifikasi lokal yang dilaporkan: 53 tests passed, 309 assertions. | Selesai sesuai hasil lokal |
 | 2026-11-27 | DB-001A selesai: migration aktual dijalankan dan seluruh 8 migration berstatus `Ran`. DB-002 diintegrasikan melalui PR #2 (merge commit `9a14ff8`); audit statis, pemeriksaan sintaks PHP, dan `git diff --check` berhasil; `php artisan test` menghasilkan 2 tests passed (2 assertions). Query relationships belum diuji secara fungsional. | Selesai |
 | 2026-11-27 | DB-003: `CaregiverSeeder` berisi 7 data fiktif dan dipanggil dari `DatabaseSeeder`. Pemeriksaan sintaks PHP dan `git diff --check` lulus; seeder dijalankan dua kali dan jumlah caregiver tetap 7. | Selesai |
 | 2026-11-28 | MEDICATION-001: CRUD, validasi schema, tracking status harian, ownership scope, dan feature tests selesai. Verifikasi lokal yang dilaporkan: 36 tests passed, 177 assertions. | Selesai sesuai hasil lokal |

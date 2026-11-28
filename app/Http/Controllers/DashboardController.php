@@ -39,7 +39,7 @@ class DashboardController extends Controller
                 ->first()
             : null;
 
-        $bookingCounts = $user->bookings()
+        $bookingCounts = $user->bookings()->where('elder_id', $elder?->id ?? 0)
             ->selectRaw('status, COUNT(*) as aggregate')
             ->groupBy('status')
             ->pluck('aggregate', 'status');
