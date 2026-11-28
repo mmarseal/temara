@@ -14,7 +14,7 @@
     $menu = [
         ['dashboard',   'Dashboard',              ['dashboard']],
         ['medications.index', 'Pengingat Obat',   ['medications.*']],
-        ['controls',    'Jadwal Kontrol',         ['controls', 'controls.*']],
+        ['controls.index', 'Jadwal Kontrol',      ['controls.*']],
         ['caregivers',  'Pendamping dan Booking', ['caregivers', 'caregivers.*']],
         ['elder',       'Profil Lansia',          ['elder', 'family', 'about', 'help']],
         ['account',     'Profil Akun',            ['account']],

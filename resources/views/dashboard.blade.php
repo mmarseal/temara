@@ -86,7 +86,7 @@
         <h2 class="card-title">Menu cepat</h2>
         <div class="mt-4 flex flex-col gap-3">
             <a href="{{ route('caregivers') }}" class="btn-primary py-3">Booking Pendamping</a>
-            <a href="{{ route('controls') }}" class="btn-outline py-3">Jadwal Kontrol</a>
+            <a href="{{ route('controls.index') }}" class="btn-outline py-3">Jadwal Kontrol</a>
             <a href="{{ route('medications.index') }}" class="btn-outline py-3">Pengingat Obat</a>
         </div>
     </div>

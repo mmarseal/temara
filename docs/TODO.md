@@ -80,7 +80,7 @@
 - [ ] HOME-001: query ringkasan dashboard.
 - [x] MED-001: CRUD jadwal obat terhubung ke database dan dibatasi melalui elder milik user terautentikasi.
 - [x] MED-001: aksi tandai diminum menyimpan `last_taken_date` sesuai tanggal aplikasi; status harian ditampilkan pada halaman obat dan dashboard.
-- [ ] CTL-001: CRUD jadwal kontrol dan aksi tandai selesai.
+- [x] CTL-001: CRUD jadwal kontrol dengan ownership melalui user → elder → controls; aksi selesai ditentukan server-side dan idempotent.
 - [ ] BKG-001: daftar dan detail caregiver.
 - [ ] BKG-001: buat permintaan booking, batalkan, tandai selesai, dan riwayat.
 - [ ] Validasi kepemilikan `bookings.user_id` terhadap `bookings.elder_id`.
@@ -140,7 +140,7 @@
 
 ## Current Checkpoint
 
-**Task berikutnya:** `CTL-001 — Doctor Control Module`
+**Task berikutnya:** `BOOKING-001 — Caregiver Booking Module`
 **Owner:** Marseal (Project Lead + Backend)
 **Status:** READY TO START.
 **Effort:** Medium.
@@ -163,5 +163,6 @@
 | 2026-11-27 | DB-001A selesai: migration aktual dijalankan dan seluruh 8 migration berstatus `Ran`. DB-002 diintegrasikan melalui PR #2 (merge commit `9a14ff8`); audit statis, pemeriksaan sintaks PHP, dan `git diff --check` berhasil; `php artisan test` menghasilkan 2 tests passed (2 assertions). Query relationships belum diuji secara fungsional. | Selesai |
 | 2026-11-27 | DB-003: `CaregiverSeeder` berisi 7 data fiktif dan dipanggil dari `DatabaseSeeder`. Pemeriksaan sintaks PHP dan `git diff --check` lulus; seeder dijalankan dua kali dan jumlah caregiver tetap 7. | Selesai |
 | 2026-11-28 | MEDICATION-001: CRUD, validasi schema, tracking status harian, ownership scope, dan feature tests selesai. Verifikasi lokal yang dilaporkan: 36 tests passed, 177 assertions. | Selesai sesuai hasil lokal |
+| 2026-11-28 | CTL-001: daftar kontrol, tambah/edit/hapus, tandai selesai, ownership scope, validasi, empty states, dan dashboard integration direview. Verifikasi lokal yang dilaporkan: 41 tests passed, 216 assertions. | Selesai sesuai hasil lokal |
 
 > **Update rule:** setiap kali sebuah task selesai, ubah checkbox dan tambahkan satu baris pada Update Log. Jika task menunggu anggota lain, tuliskan nama role, artefak yang ditunggu, dan kondisi untuk melanjutkan.
