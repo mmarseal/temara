@@ -365,7 +365,7 @@ Jika modul P1 dikerjakan, route tambahan dapat mencakup /notes, /reports, dan /a
 | --- | --- | --- |
 | Backend | Laravel | Routing web, Controller, Model, validasi, autentikasi, dan business logic. |
 | Frontend | Blade, HTML, CSS, JavaScript | Rendering halaman dan interaksi antarmuka. |
-| CSS framework | Bootstrap 5 | Komponen dasar, grid, form, modal, dan responsive layout. |
+| CSS framework | Tailwind CSS 4 | Utility styling, layout, forms, and responsive presentation through Vite. |
 | Database | MySQL | Penyimpanan data relasional. |
 | ORM | Eloquent | Relasi model dan operasi database. |
 | Version control | Git dan GitHub | Branch per fitur, commit, dan penggabungan kode. |

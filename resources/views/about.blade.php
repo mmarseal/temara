@@ -16,6 +16,9 @@
 <a href="{{ route('elder') }}" class="text-sm font-semibold text-brand hover:underline">&larr; Kembali ke Profil Lansia</a>
 
 <div class="mt-4 max-w-3xl space-y-4">
+    <div class="card flex justify-center">
+        <img src="{{ asset('images/brand/1000445733.png') }}" alt="Logo resmi TEMARA — Temani Merawat" class="h-auto w-full max-w-sm object-contain">
+    </div>
     <div class="card">
         <h2 class="card-title">Apa itu TEMARA?</h2>
         <p class="mt-3 text-sm leading-relaxed text-muted">
