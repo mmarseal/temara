@@ -9,7 +9,7 @@
 | Application style | Laravel monolith (single repository/application) |
 | Backend | Laravel 13 / PHP 8.5 |
 | Presentation | Laravel Blade |
-| CSS | Bootstrap 5 |
+| CSS | Tailwind CSS 4 |
 | Client-side behavior | Vanilla JavaScript where needed |
 | Database | MySQL / InnoDB |
 | ORM | Eloquent |
@@ -29,7 +29,7 @@ flowchart TB
     C[Controllers and request validation]
     E[Eloquent Models and Relationships]
     DB[(MySQL Database)]
-    V[Blade Views + Bootstrap 5 + JavaScript]
+    V[Blade Views + Tailwind CSS 4 + Vanilla JavaScript]
 
     U --> R
     R --> M
@@ -47,7 +47,7 @@ Request flow:
 3. Controller validates input and coordinates application behavior.
 4. Eloquent models perform database operations and traverse relationships.
 5. Controller returns a Blade view with the data required by the page.
-6. Blade renders HTML; Bootstrap 5 provides responsive UI components and JavaScript handles limited client-side interactions.
+6. Blade renders HTML; Tailwind CSS 4 provides responsive styling and Vanilla JavaScript handles limited client-side interactions. Vite builds frontend assets.
 
 Forms use Laravel CSRF protection and method spoofing for `PUT`, `PATCH`, and `DELETE` where required.
 
@@ -279,7 +279,7 @@ The five application migrations (`elders`, `caregivers`, `bookings`, `controls`,
 - Booking `status` and medication `period` allowed values need application validation.
 - Index usage should be revisited only if actual query patterns show a performance need.
 
-The actual migration against MySQL remains a separate execution checkpoint tracked in [`TODO.md`](TODO.md). Do not use destructive database commands such as `migrate:fresh` without explicit approval.
+The project owner previously reported that all eight local migrations, including the five TEMARA migrations, were `Ran` on the local MySQL database `temara_db`. The owner also reported seven caregiver seed records. These are local environment reports, not production database evidence; see [`TODO.md`](TODO.md). Do not use destructive database commands such as `migrate:fresh` without explicit approval.
 
 ## 14. Deferred P1 Architecture
 

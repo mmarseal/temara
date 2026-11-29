@@ -21,7 +21,7 @@ P1 modules (doctor notes, health summary, educational articles) may begin only a
 |---|---|---|
 | Marseal — Project Lead + Backend | Scope/technical decisions, migration, Eloquent, seeder, routes, controllers, authentication, validation, authorization, review and release | Working backend and controlled integration |
 | Teammate 1 — UI/UX | User flow, wireframes, design system, prototype, design handoff, UX review and usability feedback | Approved screen designs and UX review |
-| Teammate 2 — Frontend | Blade layouts/views, Bootstrap 5, JavaScript interactions, forms, navigation, responsive implementation | Functional Blade interface |
+| Teammate 2 — Frontend | Blade layouts/views, Tailwind CSS 4, Vanilla JavaScript interactions, forms, navigation, responsive implementation | Functional Blade interface |
 | All members | Requirement review, handoff, integration, testing, documentation, demo and submission | Integrated MVP |
 
 The responsibilities are focus areas, not silos. Every member participates in reviews and testing.
@@ -44,7 +44,7 @@ The responsibilities are focus areas, not silos. Every member participates in re
 
 - [x] PRD Revisi 1.1 accepted.
 - [x] P0/P1 scope selected.
-- [x] Laravel 13 + Blade + Bootstrap 5 + MySQL selected.
+- [x] Laravel 13 + Blade + Tailwind CSS 4 + Vanilla JavaScript + Vite + MySQL implemented.
 - [x] Core ERD/schema baseline agreed.
 - [x] Three-person ownership model agreed.
 
@@ -132,7 +132,7 @@ Verify relationship names, foreign-key naming, fillable/guarded strategy, and ca
 
 **Frontend tasks**
 - Implement login and registration Blade views.
-- Prepare master layout and navigation using Bootstrap 5.
+- Prepare master layout and navigation using Tailwind CSS 4.
 - Build reusable form, alert, card, modal and navigation patterns.
 
 **UI/UX tasks**
@@ -222,7 +222,7 @@ Verify relationship names, foreign-key naming, fillable/guarded strategy, and ca
 - Fix critical UI, data, and integration defects.
 - Run regression checks after fixes.
 
-**Exit criteria:** all P0 acceptance criteria in PRD are met; no blocker remains for the demo.
+**Implementation status:** P0 modules are implemented. The project owner reported 53 PHPUnit tests passed (309 assertions), successful `npm run build` and `git diff --check`, and manual QA across the primary P0 flows. These results are owner-reported; final responsive/regression QA and release readiness remain tracked in `TODO.md`.
 
 ### M9 — Optional P1, Release and Submission
 
@@ -239,6 +239,7 @@ Release/submission:
 - Merge approved `dev` into `main`.
 - Prepare demo script and presentation.
 - Keep a final regression-test buffer.
+- Complete the provider-neutral deployment-readiness checklist in `TODO.md`; no hosting provider or production environment is assumed here.
 
 ## 5. 14-Day Reference Schedule
 
