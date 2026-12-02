@@ -43,16 +43,12 @@
             </div>
         </div>
 
-        <div class="card mx-auto w-full max-w-lg space-y-3 p-4 sm:p-5 lg:max-w-md">
-            <div class="rounded-xl bg-page p-4 sm:p-5">
-                <p class="text-sm text-muted">Kontrol terdekat</p>
-                <p class="mt-1 font-bold">20 Nov 2026 - RS Cipto Mangunkusumo</p>
-            </div>
-            <div class="rounded-xl bg-page p-4 sm:p-5">
-                <p class="text-sm text-muted">Obat hari ini</p>
-                <p class="mt-1 font-bold">2 dari 3 jadwal sudah diminum</p>
-                <div class="mt-3 h-2 overflow-hidden rounded-full bg-line"><div class="h-full w-2/3 rounded-full bg-brand"></div></div>
-            </div>
+        <div class="mx-auto flex w-full max-w-lg items-center justify-center lg:max-w-none">
+            <img
+                src="{{ asset('images/illustrations/Kehangatan Perawatan Keluarga.webp') }}"
+                alt="Ilustrasi pendamping sedang merawat lansia"
+                class="h-auto w-full max-w-[34rem] object-contain"
+            >
         </div>
     </section>
 
