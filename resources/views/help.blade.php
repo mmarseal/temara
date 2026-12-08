@@ -25,7 +25,7 @@
 @section('content')
 <a href="{{ route('elder') }}" class="text-sm font-semibold text-brand hover:underline">&larr; Kembali ke Profil Lansia</a>
 
-<div class="mt-4 max-w-3xl space-y-4">
+<div class="mt-4 grid max-w-6xl gap-4 lg:grid-cols-[minmax(18rem,0.8fr)_minmax(0,1.2fr)]">
     <div class="card">
         <h2 class="card-title">Cara memulai</h2>
         <ol class="mt-4 space-y-3">

@@ -15,17 +15,18 @@
 @section('content')
 <a href="{{ route('elder') }}" class="text-sm font-semibold text-brand hover:underline">&larr; Kembali ke Profil Lansia</a>
 
-<div class="mt-4 max-w-3xl space-y-4">
-    <div class="card flex justify-center">
-        <img src="{{ asset('images/brand/1000445733.png') }}" alt="Logo resmi TEMARA — Temani Merawat" class="h-auto w-full max-w-sm object-contain">
-    </div>
-    <div class="card">
-        <h2 class="card-title">Apa itu TEMARA?</h2>
-        <p class="mt-3 text-sm leading-relaxed text-muted">
-            TEMARA adalah aplikasi web pendamping perawatan lansia yang membantu anggota keluarga mengelola kebutuhan perawatan orang tua dalam satu tempat yang sederhana.
-        </p>
-    </div>
-
+<div class="mt-4 max-w-6xl space-y-4">
+    <section class="card grid items-center gap-6 md:grid-cols-[minmax(0,1fr)_16rem]" aria-labelledby="about-temara-title">
+        <div>
+            <h2 id="about-temara-title" class="card-title">Apa itu TEMARA?</h2>
+            <p class="mt-3 text-sm leading-relaxed text-muted">
+                TEMARA adalah aplikasi web pendamping perawatan lansia yang membantu anggota keluarga mengelola kebutuhan perawatan orang tua dalam satu tempat yang sederhana.
+            </p>
+        </div>
+        <div class="flex min-h-48 items-center justify-center rounded-xl bg-page p-4">
+            <img src="{{ asset('images/brand/1000445733.png') }}" alt="Logo resmi TEMARA — Temani Merawat" class="h-auto max-h-44 w-full max-w-[16rem] object-contain">
+        </div>
+    </section>
     <div class="grid gap-4 md:grid-cols-3">
         @foreach ($features as [$title, $desc])
             <div class="card">

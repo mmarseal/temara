@@ -11,21 +11,21 @@
 @endphp
 
 @section('content')
-<div class="mx-auto max-w-4xl space-y-6">
+<div class="mx-auto max-w-7xl space-y-6">
     @if ($isEditing)
-    <section class="card flex flex-col gap-5 sm:flex-row sm:items-center" aria-labelledby="elder-overview-title">
+    <section class="card grid grid-cols-[5rem_minmax(0,1fr)] items-center gap-x-4 gap-y-5 sm:grid-cols-[6rem_minmax(0,1fr)] sm:gap-x-5 xl:grid-cols-[6rem_minmax(18rem,1.2fr)_minmax(24rem,1fr)]" aria-labelledby="elder-overview-title">
         <span class="flex size-20 shrink-0 items-center justify-center rounded-full bg-brand-soft text-2xl font-bold text-brand sm:size-24" aria-hidden="true">{{ $initials }}</span>
         <div class="min-w-0 flex-1">
             <p class="text-sm font-semibold text-brand">Ringkasan profil</p>
             <h2 id="elder-overview-title" class="mt-1 break-words text-2xl font-bold text-ink">{{ $elder->name }}</h2>
             <p class="mt-1 text-sm text-muted">Data lansia yang dikelola oleh keluarga.</p>
         </div>
-        <div class="grid w-full gap-3 sm:w-auto sm:min-w-64 sm:grid-cols-2">
-            <div class="rounded-xl bg-page px-4 py-3">
+        <div class="col-span-2 grid min-w-0 grid-cols-2 gap-3 xl:col-span-1">
+            <div class="min-w-0 rounded-xl bg-page px-4 py-3">
                 <p class="text-xs text-muted">Usia</p>
                 <p class="mt-1 font-semibold text-ink">{{ $elder->age }} tahun</p>
             </div>
-            <div class="rounded-xl bg-warn-soft px-4 py-3">
+            <div class="min-w-0 rounded-xl bg-warn-soft px-4 py-3">
                 <p class="text-xs text-warn">Kondisi kesehatan</p>
                 <p class="mt-1 break-words font-semibold text-warn">{{ $elder->health_condition ?: 'Belum diisi' }}</p>
             </div>
